@@ -9,5 +9,5 @@ var CONFIG = {
   "etUser": "admin",
   "etHost": "toiletcall.ca",
   "stripeLink": "",
-  "web3formsKey": ""
+  "formEndpoint": "/send.php"
 };

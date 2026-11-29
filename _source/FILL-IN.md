@@ -15,7 +15,7 @@ It rebuilds all pages, the sitemap, `llms.txt`, structured data and `config.js` 
 | `response` | Response-time sentence shown after a form is sent | Draft - **confirm** |
 | `etransfer_email` | Interac e-Transfer address shown after "Pay by e-Transfer" | Set to admin@toiletcall.ca - **confirm** |
 | `stripe_link` | Stripe Payment Link (let customers choose the amount). Empty = card button is inactive | **Needed** |
-| `web3forms_key` | Access key from web3forms.com, created with the inbox that should get bookings. Empty = forms run in demo mode and send nothing | **Needed** |
+| `form_endpoint` | Where the forms post. Leave as `/send.php` (the Brevo form handler) | Set |
 | `hygiene_statement` | About page: products and hygiene wording | Draft - **confirm** |
 | `reviews_text` | About page reviews line. Replace with real reviews when there are some | Placeholder |
 | `credentials_text` | Registration and insurance wording. Only claim what is true | Draft - **confirm** |
@@ -35,3 +35,7 @@ It rebuilds all pages, the sitemap, `llms.txt`, structured data and `config.js` 
 3. Google Business Profile: create and verify; use the exact name, address and phone as on the site.
 4. Hostinger: switch on the free SSL certificate before uploading `.htaccess`.
 5. Privacy page: have the wording reviewed.
+
+## Brevo (form emails and photo attachments)
+See `BREVO-SETUP.md`. The Brevo API key does NOT go in `site-config.json` or `config.js` (those are public).
+It goes only in `send-config.php`, created on Hostinger from `send-config.sample.php`.

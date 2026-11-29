@@ -199,7 +199,7 @@ def page(fname, title, desc, body, extra=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'  ; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <!--A--><meta name="description" content="{desc}"><!--/A-->
@@ -619,7 +619,7 @@ def privacy():
 <section><div class="wrap prose">
   <h2>What we collect</h2><p>The details you type into our forms: name, phone, email, address or area, property type, what is wrong, notes and an optional photo. Business and property-manager forms also ask for company details. We do not use analytics or tracking tools on this site.</p>
   <h2>Why</h2><p>Only to reply to your request, book and carry out a visit, and arrange a referral when a job needs one.</p>
-  <h2>Who sees it</h2><p>The ToiletCall owner receives form submissions by email through our form service. Card payments are taken on Stripe&rsquo;s own page, and we never see your card details.</p>
+  <h2>Who sees it</h2><p>The ToiletCall owner receives form submissions by email. Emails are sent through Brevo, an email delivery service. If you attach a photo, it is sent to us as an email attachment and is not published anywhere. Card payments are taken on Stripe&rsquo;s own page, and we never see your card details.</p>
   <h2>Keeping and removing your details</h2>
   <p>We keep your details only as long as we need them to reply to you, carry out your visit or subscription, arrange a referral, and meet any record-keeping the law requires (for example, accounting records). After that we delete them.</p>
   <p>You can ask us at any time to see, correct or delete the details we hold about you. Email us at {tbc("email", "Email")} or call {tbc("phone", "Phone")}, and we will deal with your request promptly.</p>
@@ -773,7 +773,7 @@ print("built", len(pages), "pages; indexnow key", key)
 
 cfgjs = {"phone": CFG["phone"], "phoneTel": CFG["phone_tel"], "email": CFG["email"], "hours": CFG["hours"], "area": CFG["area"], "response": CFG["response"],
          "etUser": CFG["etransfer_email"].split("@")[0] if "@" in CFG["etransfer_email"] else "", "etHost": CFG["etransfer_email"].split("@")[1] if "@" in CFG["etransfer_email"] else "",
-         "stripeLink": CFG["stripe_link"], "web3formsKey": CFG["web3forms_key"]}
+         "stripeLink": CFG["stripe_link"], "formEndpoint": CFG.get("form_endpoint", "/send.php")}
 (OUT / "config.js").write_text("/* GENERATED from site-config.json by _source/build.py - edit site-config.json, not this file. */\nvar CONFIG = " + json.dumps(cfgjs, indent=2) + ";\n")
 (OUT / "robots.txt").write_text(fill((OUT / "robots.txt").read_text()))
 if os.environ.get("LIST_ICONS"): print("\n".join(f"{w}/{n}" for w, n in sorted(USED)))

@@ -60,3 +60,8 @@ ErrorDocument 404 /404.html
 
 # Do not serve the build sources
 RedirectMatch 404 ^/_source(/|$)
+
+# Keep the server settings file private
+<Files "send-config.php">
+  Require all denied
+</Files>

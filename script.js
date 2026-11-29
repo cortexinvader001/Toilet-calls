@@ -77,6 +77,36 @@
   /* ---------- forms ---------- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  /* Join repeated fields (tick-boxes) and shrink the photo before upload. */
+  function resizePhoto(file) {
+    return new Promise(function (resolve) {
+      if (!file || !file.size || !/^image\/(jpeg|png|webp)$/.test(file.type) || !window.createImageBitmap) { resolve(file); return; }
+      createImageBitmap(file).then(function (bmp) {
+        var max = 1600, k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+        var c = document.createElement("canvas");
+        c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+        c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+        c.toBlob(function (blob) {
+          if (blob && blob.size < file.size) { resolve(new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" })); } else { resolve(file); }
+        }, "image/jpeg", 0.82);
+      }).catch(function () { resolve(file); });
+    });
+  }
+
+  function buildPayload(form, kind) {
+    var src = new FormData(form), out = new FormData(), seen = {}, photo = null;
+    src.forEach(function (v, k) {
+      if (v instanceof File) { if (k === "photo" && v.size) photo = v; return; }
+      if (k in seen) { seen[k] += ", " + v; } else { seen[k] = String(v); }
+    });
+    Object.keys(seen).forEach(function (k) { out.append(k, seen[k]); });
+    out.append("form_kind", kind);
+    return resizePhoto(photo).then(function (p) {
+      if (p) out.append("photo", p, p.name);
+      return out;
+    });
+  }
+
   $$("form.js-form").forEach(function (form) {
     var kind = form.getAttribute("data-kind");
     var submit = $("button[type=submit]", form);
@@ -98,10 +128,9 @@
       if (!form.reportValidity()) return;
       var data = new FormData(form);
       var name = (data.get("name") || data.get("contact_name") || "").toString().trim();
-      var subject = "ToiletCall.ca: " + (isReferral ? "Licensed referral request" : kind);
       var panel = form.parentNode.querySelector(".confirm");
 
-      function done(sent) {
+      function done() {
         track("form_submit", { form: kind, referral: isReferral });
         var resp = CONFIG.response || "We reply during opening hours (10 am - 6 pm), and emergencies are answered 24/7. For the fastest help, call us.";
         var html;
@@ -114,23 +143,32 @@
         } else {
           html = "<h3>Enquiry received</h3><p>Thank you" + (name ? ", " + esc(name) : "") + ". We have your " + esc(kind.toLowerCase()) + " and will be in touch to talk it through.</p><p>" + resp + "</p>";
         }
-        if (!sent) html += '<p class="demo">Demo form: it is not connected yet, so nothing was sent.</p>';
         panel.innerHTML = html; panel.hidden = false; form.hidden = true;
         panel.setAttribute("tabindex", "-1"); panel.focus();
       }
 
-      if (!CONFIG.web3formsKey) { done(false); return; }
-      data.append("access_key", CONFIG.web3formsKey);
-      data.append("subject", subject);
+      if (!CONFIG.formEndpoint) {
+        if (statusEl) statusEl.textContent = "Sorry, the form is not available right now. Please call us instead.";
+        return;
+      }
       if (submit) { submit.disabled = true; }
-      if (statusEl) statusEl.textContent = "Sending...";
-      fetch("https://api.web3forms.com/submit", { method: "POST", body: data })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.success) done(true); else throw new Error("fail"); })
-        .catch(function () {
-          if (submit) submit.disabled = false;
-          if (statusEl) statusEl.textContent = "Sorry, that did not send. Please call us instead.";
-        });
+      if (statusEl) { statusEl.classList.remove("err"); statusEl.textContent = "Sending..."; }
+
+      buildPayload(form, kind).then(function (body) {
+        return fetch(CONFIG.formEndpoint, { method: "POST", body: body });
+      }).then(function (r) {
+        return r.json().catch(function () { return { ok: false }; });
+      }).then(function (j) {
+        if (j && j.ok) { done(); return; }
+        throw new Error((j && j.error) || "fail");
+      }).catch(function (err) {
+        if (submit) submit.disabled = false;
+        if (statusEl) {
+          statusEl.classList.add("err");
+          statusEl.textContent = (err && err.message && err.message !== "fail" && err.message.indexOf("Failed") < 0 && err.message.indexOf("NetworkError") < 0)
+            ? err.message : "Sorry, that did not send. Please call us instead.";
+        }
+      });
     });
   });
 })();
