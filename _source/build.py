@@ -7,6 +7,12 @@ ICON = pathlib.Path(os.environ.get("ICON_DIR", HERE / "icons"))
 OUT = pathlib.Path(os.environ.get("OUT_DIR", HERE.parent))
 CLEAN = "--html" not in sys.argv          # clean URLs (/contact) unless --html is given
 DOMAIN = CFG["domain"].rstrip("/")
+import hashlib
+_h = hashlib.md5()
+for _f in ("script.js", "style.css"):
+    _h.update((HERE.parent / _f).read_bytes())
+_h.update(json.dumps(CFG, sort_keys=True).encode())
+VER = _h.hexdigest()[:8]   # cache-buster: changes whenever the script, styles or settings change
 TOK = {"@@PHONE@@": CFG["phone"], "@@PHONE_TEL@@": CFG["phone_tel"], "@@PHONE_INTL@@": CFG["phone_intl"], "@@EMAIL@@": CFG["email"],
        "@@STREET@@": CFG["street"], "@@CITY@@": CFG["city"], "@@REGION@@": CFG["region"], "@@HOURS@@": CFG["hours"], "@@AREA@@": CFG["area"]}
 
@@ -222,7 +228,7 @@ def page(fname, title, desc, body, extra=""):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{DOMAIN}/og-image.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={VER}">
 {seo_extra(fname, title, desc)}
 {extra}
 </head>
@@ -233,8 +239,8 @@ def page(fname, title, desc, body, extra=""):
 {body}
 </main>
 {footer()}
-<script src="config.js"></script>
-<script src="script.js"></script>
+<script src="config.js?v={VER}"></script>
+<script src="script.js?v={VER}"></script>
 </body>
 </html>'''
     (OUT / fname).write_text(fill(link(h)))
