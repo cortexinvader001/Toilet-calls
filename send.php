@@ -48,6 +48,7 @@ function brevo(array $cfg, array $payload): bool
     $err  = curl_error($ch);
     curl_close($ch);
     if ($code < 200 || $code >= 300) {
+        $GLOBALS['brevo_err'] = 'Brevo HTTP ' . $code . ' ' . $err . ' ' . substr((string) $body, 0, 300);
         error_log('ToiletCall send.php: Brevo HTTP ' . $code . ' ' . $err . ' ' . substr((string) $body, 0, 300));
         return false;
     }
@@ -70,6 +71,7 @@ $cfg += [
     'send_customer_copy' => true,
     'rate_limit' => 5,
     'max_photo_bytes' => 3000000,
+    'debug' => false,
 ];
 if (empty($cfg['brevo_api_key']) || empty($cfg['to_email']) || empty($cfg['sender_email'])) {
     error_log('ToiletCall send.php: Brevo key, sender or recipient not set');
@@ -176,7 +178,11 @@ if ($attachment) {
 }
 
 if (!brevo($cfg, $payload)) {
-    out(502, ['ok' => false, 'error' => 'Sorry, that did not send. Please call us instead.']);
+    $resp = ['ok' => false, 'error' => 'Sorry, that did not send. Please call us instead.'];
+    if (!empty($cfg['debug'])) {
+        $resp['detail'] = $GLOBALS['brevo_err'] ?? 'unknown';
+    }
+    out(502, $resp);
 }
 
 // Short confirmation to the customer (best effort; never blocks the booking).

@@ -160,7 +160,7 @@
         return r.json().catch(function () { return { ok: false }; });
       }).then(function (j) {
         if (j && j.ok) { done(); return; }
-        throw new Error((j && j.error) || "fail");
+        throw new Error(((j && j.error) || "fail") + (j && j.detail ? " [" + j.detail + "]" : ""));
       }).catch(function (err) {
         if (submit) submit.disabled = false;
         if (statusEl) {

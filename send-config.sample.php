@@ -14,4 +14,5 @@ return [
     'send_customer_copy' => true,                // confirmation email to the customer
     'rate_limit'    => 5,                        // max submissions per visitor per 10 minutes
     'max_photo_bytes' => 3000000,                // 3 MB (the browser shrinks photos first)
+    'debug' => false,                            // set true ONLY while testing: shows Brevo's error on the form. Set back to false after.
 ];
