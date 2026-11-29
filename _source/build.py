@@ -91,8 +91,7 @@ def header(active):
     def cur(f): return ' aria-current="page"' if f == active else ""
     links = "".join(f'<li><a href="{f}"{cur(f)}>{s}</a></li>' for f, s, _ in NAV)
     dd = "".join(f'<li><a href="{f}"{cur(f)}>{l} {ic("caret-right-bold")}</a></li>' for f, _, l in NAV)
-    return f'''<div class="topstrip">{"Fast Toilet Cleaning, Unclogging &amp; Sanitizing"}</div>
-<header class="site-header" id="top">
+    return f'''<header class="site-header" id="top">
   <div class="wrap bar">
     <a class="brand" href="index.html" aria-label="ToiletCall.ca home"><img src="icon.png" alt="" width="40" height="44"><span>ToiletCall<small>.ca</small></span></a>
     <nav aria-label="Main"><ul class="nav-links">{links}</ul></nav>
