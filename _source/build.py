@@ -256,7 +256,7 @@ def final_cta():
 
 FAQ = [
     ("Are you a plumbing company?", A("No. ToiletCall is a toilet cleaning and rescue service, not a plumbing company. We clean, sanitize, unclog simple blockages, remove odours and restock restrooms. For pipe repairs, leaks or installation, we connect you with a licensed plumber.")),
-    ("Can you unclog a toilet?", A("Yes, when the blockage is caused by waste or paper and no repairs are needed. If the blockage is in the pipes, we will say so and refer you to a licensed plumber.")),
+    ("Can you unclog a toilet?", A("Yes, when the blockage is caused by waste or paper and no repairs are needed. We unclog with a plunger and hand auger only. If the blockage is in the pipes or needs pipe work, we will say so and refer you to a licensed plumber, and the visit fee still applies.")),
     ("Do you install toilets?", A("No. Installing or replacing a toilet is plumbing work. We will refer you to a licensed plumber.")),
     ("Do you offer monthly plans for businesses?", 'Yes. Our restroom-care subscription covers scheduled inspections, cleaning and sanitizing, restocking and emergency call-outs. See <a href="for-businesses.html">For Businesses</a>.'),
     ("What if water is leaking from a pipe?", A("That is a plumbing job, and we do not do it. We will tell you straight away and connect you with a licensed plumber from our partner network.")),
@@ -463,17 +463,16 @@ def pm_form():
 # ---------------------------------------------------------------- BUSINESSES
 def businesses():
     plan = ""
-    for lab, vals in [("Price", ["$149/month", "$249/month", "$399/month"]),
+    for lab, vals in [("Price", ["$179 / month", "$299 / month", "$449 / month"]),
                       ("Restrooms", ["1 restroom", "Up to 3 restrooms", "High-traffic restrooms"]),
                       ("Visits", ["Weekly", "Weekly", "Twice weekly"]),
-                      ("Included", ["Inspections, cleaning and sanitizing, restocking, emergency call-outs"] * 3),
-                      ("Emergency call-outs", ["Standard $89 rate or better"] * 3)]:
+                      ("Included", ["Scheduled cleaning, sanitizing and restocking"] * 3)]:
         plan += f'<tr><th scope="row">{lab}</th>' + "".join(f"<td>{v}</td>" for v in vals) + "</tr>"
     body = f'''{pagehead("For Businesses", "Clean, stocked restrooms - on a schedule, not on your staff.", "Monthly restroom care for businesses: inspections, sanitizing, restocking and emergency service, handled by ToiletCall.", "storefront")}
 <section><div class="wrap two">
   <div>
     <h2 class="rv">What is included</h2>
-    <ul class="ticks rv"><li>Scheduled restroom inspections</li><li>Cleaning and sanitizing</li><li>Restocking of tissue, soap and paper towels</li><li>Odour control</li><li>Emergency call-outs for subscription customers</li></ul>
+    <ul class="ticks rv"><li>Scheduled restroom inspections</li><li>Cleaning and sanitizing</li><li>Restocking of tissue, soap and paper towels</li><li>Odour control</li><li>Emergency call-outs at account rates</li></ul>
     <h2 class="rv">Why it matters</h2>
     <p class="rv">Customers judge a business by its restrooms. Your staff should not be pulled off their jobs to deal with a toilet emergency. We are built for restaurants, gas stations, offices, churches and small businesses.</p>
     <h2 class="rv">How it starts</h2>
@@ -483,7 +482,7 @@ def businesses():
 </div></section>
 <section class="plansec" id="plans"><div class="wrap">
   <h2 class="rv">Plans</h2>
-  <p class="lede rv">Restroom-only care, so it costs far less than full janitorial service. Prices in CAD, before tax. Restocking can be added to any plan.</p>
+  <p class="lede rv">Restroom-only care, so it costs far less than full janitorial service. Prices in CAD, before tax. Business restroom care from $179 a month.</p>
   <div class="tablewrap rv"><table class="plans"><thead><tr><th></th><th>Essential</th><th>Standard</th><th>High-traffic</th></tr></thead><tbody>{plan}</tbody></table></div>
 </div></section>
 <section><div class="wrap">{referral()}</div></section>'''
@@ -507,12 +506,12 @@ def property_managers():
 </div></section>
 <section class="plansec" id="rates"><div class="wrap">
   <h2 class="rv">Rate card</h2>
-  <p class="lede rv">For account holders. Prices in CAD, before tax.</p>
+  <p class="lede rv">For property managers: emergency call-outs $89, or $69 for account holders. Prices in CAD, before tax.</p>
   <div class="tablewrap rv"><table class="plans"><thead><tr><th>Service</th><th>Rate</th></tr></thead><tbody>
-  <tr><th scope="row">Emergency cleaning call-out</th><td>$79 &middot; $59 for account holders on a monthly plan</td></tr>
-  <tr><th scope="row">Tenant-turnover sanitation</th><td>$59 per bathroom</td></tr>
-  <tr><th scope="row">Supply delivery</th><td>$25 plus supplies</td></tr>
-  <tr><th scope="row">Optional retainer</th><td>$99/month per property, call-outs at $59</td></tr>
+  <tr><th scope="row">Emergency cleaning call-out</th><td>$89, or $69 for account holders (account rate)</td></tr>
+  <tr><th scope="row">Tenant-turnover sanitation</th><td>$69 per bathroom</td></tr>
+  <tr><th scope="row">Supply delivery</th><td>$35 plus supplies</td></tr>
+  <tr><th scope="row">Optional retainer</th><td>$99 / month per property, with call-outs at the $69 account-holder rate</td></tr>
   </tbody></table></div>
 </div></section>
 <section><div class="wrap">{referral()}</div></section>'''
@@ -522,16 +521,20 @@ def property_managers():
 
 # ---------------------------------------------------------------- PRICING
 def pricing():
-    items = [("One-time toilet rescue", "$89 - one visit: cleaning, sanitizing, simple unclogging and deodorizing. After-hours and emergency call-outs: $129.", "$89", "per visit &middot; emergency $129"),
-             ("Move-in / move-out toilet deep cleaning", "$69 for the first bathroom, $39 for each additional bathroom - deep cleaning and sanitizing for empty or newly occupied homes, rentals and listings.", "$69", "first bathroom &middot; +$39 each extra"),
-             ("Restroom restocking", "$39 per visit - tissue, soap and paper towels checked and refilled. Supplies billed at cost, or we restock with yours.", "$39", "per visit &middot; supplies at cost"),
-             ("Business restroom-care subscription", "From $149/month - scheduled inspections, cleaning and sanitizing, restocking and emergency call-outs for your business restroom.", "From $149", "per month"),
-             ("Property-manager toilet concierge", "From $59 per visit for account holders - emergency cleaning, tenant-turnover sanitation and supply delivery for your rental properties.", "From $59", "per visit &middot; account holders")]
+    items = [("Toilet rescue for homes", "$99 per visit for the first toilet, plus $49 for each extra toilet on the same visit: cleaning, sanitizing, simple unclogging and deodorizing.", "$99", "first toilet &middot; +$49 each extra"),
+             ("Emergency and after-hours", "Emergency and after-hours: $149. This rate applies outside 10 am to 6 pm, on weekends, or for an overflowing toilet that needs same-day help.", "$149", "per emergency visit"),
+             ("Move-in / move-out deep clean", "$89 for the first bathroom, plus $49 for each extra bathroom: deep cleaning and sanitizing for empty or newly occupied homes, rentals and listings.", "$89", "first bathroom &middot; +$49 each extra"),
+             ("Restroom restocking", "$49 per visit on its own, or $29 when added to a rescue, a clean, or a subscription visit. Tissue, soap and paper towels checked and refilled. Supplies at cost, or we restock with the customer's own stock.", "$49", "standalone &middot; $29 as add-on"),
+             ("Business restroom-care subscription", "Business restroom care from $179 a month: scheduled cleaning, sanitizing and restocking for your business restrooms.", "From $179", "per month"),
+             ("For property managers", "Emergency call-outs $89, or $69 for account holders. Tenant turnover sanitation $69 per bathroom. Supply delivery $35 plus supplies. Optional retainer $99 a month per property, with call-outs at the $69 account rate.", "$89", "emergency &middot; $69 account rate")]
     rows = "".join(f'<div class="price rv"><div><strong>{t}</strong><small>{d}</small></div><div class="amt"><b>{p}</b><small>{u}</small></div></div>' for t, d, p, u in items)
     body = f'''{pagehead("Pricing", "Pricing for toilet cleaning and rescue", "Clear prices for cleaning, sanitizing and restroom care. All prices are in Canadian dollars, before tax.", "credit-card")}
 <section><div class="wrap">
   <div class="prices">{rows}</div>
   <p class="fnote rv" style="margin-top:18px">Prices in CAD, before tax. Business plans and the property-manager rate card are on the <a href="for-businesses.html#plans">For Businesses</a> and <a href="for-property-managers.html#rates">For Property Managers</a> pages.</p>
+  <ul class="ticks rv terms" style="margin-top:22px"><li><strong>One emergency price:</strong> $149 for the public. Lower emergency rates for businesses and property managers are account rates.</li>
+  <li><strong>Simple unclogging</strong> means plunger and hand auger only. If a job needs pipe work, we refer a licensed plumber, and the visit fee still applies.</li>
+  <li><strong>Restocking at $29</strong> is an add-on only, never a standalone trip. Standalone restocking is $49 per visit.</li></ul>
   {disclaimer_box()}
   <div class="more rv"><a class="btn btn-cta" href="contact.html#book">Book a Rescue</a> <a class="btn btn-ghost" href="for-businesses.html#enquiry">Request a quote</a></div>
 </div></section>'''
@@ -629,36 +632,36 @@ SVC_PAGES = {
  "s1": ("emergency-toilet-cleaning.html", "Emergency Toilet Cleaning &amp; Sanitizing | ToiletCall.ca",
         "Emergency toilet cleaning and sanitizing for dirty, soiled or unusable toilets. Fast help from ToiletCall.ca. Cleaning, not plumbing.",
         "Emergency toilet cleaning and sanitizing", "Dirty, soiled or unusable right now? One call and we clean and sanitize it.",
-        "$89 per visit. After-hours and emergency call-outs: $129. Prices in CAD, before tax."),
+        "$99 per visit for the first toilet, plus $49 for each extra toilet on the same visit. Emergency and after-hours: $149 (outside 10 am to 6 pm, on weekends, or for an overflowing toilet that needs same-day help). Prices in CAD, before tax."),
  "s2": ("toilet-unclogging.html", "Toilet Unclogging for Waste &amp; Paper Blockages | ToiletCall.ca",
         "Toilet unclogging for simple waste or paper blockages, with cleaning and sanitizing included. No pipe repairs. ToiletCall.ca.",
         "Unclogging a toilet - no plumbing repair", "Blocked by waste or paper? We clear it and clean up.",
-        "Included in the $89 one-time toilet rescue visit ($129 after hours or in an emergency). Prices in CAD, before tax."),
+        "Included in the toilet rescue visit: $99 for the first toilet, plus $49 for each extra toilet. Emergency and after-hours: $149. Plunger and hand auger only; if pipe work is needed we refer a licensed plumber and the visit fee still applies. Prices in CAD, before tax."),
  "s3": ("toilet-odour-removal.html", "Toilet Odour Removal &amp; Deodorizing | ToiletCall.ca",
         "Toilet odour removal and deodorizing: deep cleaning and sanitizing for smells that keep coming back. ToiletCall.ca.",
         "Odour removal and deodorizing", "A smell that keeps coming back? We deep clean, sanitize and deodorize.",
-        "Included in the $89 one-time toilet rescue visit ($129 after hours or in an emergency). Prices in CAD, before tax."),
+        "Included in the toilet rescue visit: $99 for the first toilet, plus $49 for each extra toilet. Emergency and after-hours: $149. Plunger and hand auger only; if pipe work is needed we refer a licensed plumber and the visit fee still applies. Prices in CAD, before tax."),
  "s4": ("restroom-restocking.html", "Restroom Restocking: Tissue, Soap &amp; Paper Towels | ToiletCall.ca",
         "Restroom restocking for homes and businesses: tissue, soap and paper towels checked and refilled. ToiletCall.ca.",
         "Restroom restocking", "Tissue, soap and paper towels checked and refilled.",
-        "$39 per visit. Supplies billed at cost, or we restock with yours. Best added to a business subscription. Prices in CAD, before tax."),
+        "$49 per visit on its own, or $29 when added to a rescue, a clean, or a subscription visit. Supplies at cost, or we restock with the customer's own stock. Prices in CAD, before tax."),
  "s5": ("restroom-inspections.html", "Scheduled Restroom Inspections for Businesses | ToiletCall.ca",
         "Scheduled restroom inspections for businesses: cleanliness, odours and supplies checked, with a simple report after each visit.",
         "Scheduled restroom inspections", "Regular checks so small problems are caught early.",
-        "Part of the business restroom-care subscription, from $149/month. Prices in CAD, before tax."),
+        "Part of the business restroom-care subscription, from $179 a month. Prices in CAD, before tax."),
  "s6": ("move-in-move-out-toilet-cleaning.html", "Move-In / Move-Out Toilet Deep Cleaning | ToiletCall.ca",
         "Move-in and move-out toilet deep cleaning for empty or newly occupied homes, rentals and listings. ToiletCall.ca.",
         "Move-in / move-out deep cleaning", "Deep-cleaned toilets before keys change hands or guests arrive.",
-        "$69 for the first bathroom, $39 for each additional bathroom. Prices in CAD, before tax."),
+        "$89 for the first bathroom, plus $49 for each extra bathroom. Prices in CAD, before tax."),
  "s7": ("seniors-landlords-airbnb-toilet-help.html", "Toilet Help for Seniors, Landlords &amp; Airbnb Hosts | ToiletCall.ca",
         "Respectful in-home toilet help for seniors, and fast toilet cleaning turnarounds for landlords and Airbnb hosts. ToiletCall.ca.",
         "Help for seniors, landlords and Airbnb hosts", "Respectful help at home, and quick turnarounds between tenants and guests.",
-        "Visits start at $89 (one-time rescue). Property managers: see the rate card. Prices in CAD, before tax."),
+        "Toilet rescue visits start at $99 for the first toilet. Property managers: see the rate card. Prices in CAD, before tax."),
 }
 ICONS = {i: icn for i, icn, _ in SERVICES}
 TITLES = {i: t for i, _, t in SERVICES}
 SVC_FILES = {v[0]: TITLES[k] for k, v in SVC_PAGES.items()}
-PRICE_NUM = {"s1": ("89", "CAD"), "s2": ("89", "CAD"), "s3": ("89", "CAD"), "s4": ("39", "CAD"), "s5": ("149", "CAD"), "s6": ("69", "CAD"), "s7": ("89", "CAD")}
+PRICE_NUM = {"s1": ("99", "CAD"), "s2": ("99", "CAD"), "s3": ("99", "CAD"), "s4": ("49", "CAD"), "s5": ("179", "CAD"), "s6": ("89", "CAD"), "s7": ("99", "CAD")}
 
 def plain(x):
     x = re.sub(r"<!--.*?-->", "", x, flags=re.S)
@@ -727,11 +730,11 @@ Phone: @@PHONE@@ | Email: @@EMAIL@@ | Address: @@STREET@@, Winnipeg, MB | Hours:
 {svc_lines}
 
 ## Customers
-- [For Businesses]({u("for-businesses.html")}): monthly restroom-care subscriptions from $149/month (restaurants, gas stations, offices, churches, small businesses).
-- [For Property Managers]({u("for-property-managers.html")}): toilet concierge for rental properties, emergency call-out $79 ($59 for account holders).
+- [For Businesses]({u("for-businesses.html")}): monthly restroom-care subscriptions from $179 a month (restaurants, gas stations, offices, churches, small businesses).
+- [For Property Managers]({u("for-property-managers.html")}): toilet concierge for rental properties, emergency call-out $89 ($69 for account holders).
 
 ## Key facts
-- [Pricing]({u("pricing.html")}): one-time toilet rescue $89 per visit, $129 after hours or emergency; move-in/move-out deep clean $69 first bathroom, $39 each additional; restocking $39 per visit.
+- [Pricing]({u("pricing.html")}): toilet rescue $99 for the first toilet plus $49 each extra toilet; emergency and after-hours $149; move-in/move-out deep clean $89 first bathroom plus $49 each extra; restocking $49 per visit or $29 as an add-on.
 - [FAQ]({u("faq.html")}): answers on scope, unclogging, plans and payment.
 - [About]({u("about.html")}): cleaning-only by design, honest referrals to licensed plumbers when needed.
 - [Book or contact]({u("contact.html")}): booking form, phone, card and Interac e-Transfer payment.
@@ -742,7 +745,7 @@ Phone: @@PHONE@@ | Email: @@EMAIL@@ | Address: @@STREET@@, Winnipeg, MB | Hours:
 """
 (OUT / "llms.txt").write_text(fill(llms))
 faq_txt = "\n\n".join(f"### {q}\n{plain(a)}" for q, a in FAQ)
-full = llms.split("## Services")[0] + "## Services\n\n" + "\n\n".join(f"### {plain(TITLES[k])}\nURL: {u(v[0])}\n{plain(SVC_DET[k][0])}\nWhen to call: {plain(SVC_DET[k][1])}\nIncluded: {plain(SVC_DET[k][2])}\nPrice: {v[5]}" for k, v in SVC_PAGES.items()) + f"\n\n## Business subscription plans (CAD/month, before tax)\n- Essential $149: 1 restroom, weekly visit\n- Standard $249: up to 3 restrooms, weekly visits\n- High-traffic $399: high-traffic restrooms, twice-weekly visits\nEmergency call-outs for subscribers at the standard $89 rate or better.\n\n## Property-manager rate card (CAD, before tax)\n- Emergency cleaning call-out $79 ($59 for account holders on a monthly plan)\n- Tenant-turnover sanitation $59 per bathroom\n- Supply delivery $25 plus supplies\n- Optional retainer $99/month per property, call-outs at $59\n\n## Frequently asked questions\n\n{faq_txt}\n"
+full = llms.split("## Services")[0] + "## Services\n\n" + "\n\n".join(f"### {plain(TITLES[k])}\nURL: {u(v[0])}\n{plain(SVC_DET[k][0])}\nWhen to call: {plain(SVC_DET[k][1])}\nIncluded: {plain(SVC_DET[k][2])}\nPrice: {v[5]}" for k, v in SVC_PAGES.items()) + f"\n\n## Business subscription plans (CAD/month, before tax)\n- Essential $179: 1 restroom, weekly visits\n- Standard $299: up to 3 restrooms, weekly visits\n- High-traffic $449: twice-weekly visits\n\n## Property-manager rate card (CAD, before tax)\n- Emergency call-out $89, or $69 for account holders (account rate)\n- Tenant turnover sanitation $69 per bathroom\n- Supply delivery $35 plus supplies\n- Optional retainer $99 a month per property, call-outs at the $69 account rate\n\n## Frequently asked questions\n\n{faq_txt}\n"
 (OUT / "llms-full.txt").write_text(fill(full))
 
 (OUT / "site.webmanifest").write_text(json.dumps({"name": "ToiletCall.ca", "short_name": "ToiletCall", "description": "Toilet cleaning and rescue service in Winnipeg",
