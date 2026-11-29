@@ -457,3 +457,4 @@ label.opt input{width:20px;min-height:20px;height:20px;accent-color:var(--teal);
 .price .amt small{color:var(--text-2);font-size:.82rem}
 @media (max-width:599px){.price .amt{text-align:left}}
 .fnote{margin-bottom:18px}
+.foot-copy a{color:#C9D3DD;text-decoration:underline;text-underline-offset:3px}.foot-copy a:hover{color:var(--cta)}

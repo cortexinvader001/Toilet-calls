@@ -135,7 +135,7 @@ def footer():
         <li><a href="contact.html#pay">Pay online</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
     </div>
     <p class="foot-ref">{A("Need a plumber? We will connect you with a licensed plumber from our partner network.")}</p>
-    <p class="foot-copy">&copy; <span id="yr">2026</span> ToiletCall.ca</p>
+    <p class="foot-copy">&copy; <span id="yr">2026</span> ToiletCall.ca &middot; Website by <a href="https://smartcortex.org" target="_blank" rel="noopener">Cortex</a></p>
   </div>
 </footer>
 <div class="callbar"><a class="btn btn-ghost" data-tel href="contact.html#book">{ic("phone-call")}Call now</a><a class="btn btn-cta" href="contact.html#book">Book a Rescue</a></div>'''
